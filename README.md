@@ -1,5 +1,10 @@
 # dsh-domain-watch
 
+> **Need this built, fixed or adapted for your team?** Email
+> **[samora@itikia.co.ke](mailto:samora@itikia.co.ke)** — paid work, a project that does not exist yet, or a
+> question you would rather not post publicly. Answered within one business day, and a call is fine if you
+> would rather talk. Not a developer? There is no wrong door: write in your own words, no jargon needed.
+
 **Ask the registry, not the vendor's dashboard.** A registrar's control panel is a cache of the
 registry, and this plugin answers the only question that matters when money has changed hands:
 *is the domain actually mine?*
