@@ -14,7 +14,7 @@ import type { CheckResult, DomainWatchService } from './service.ts'
 
 const NULLABLE_STRING = { oneOf: [{ type: 'string' }, { type: 'null' }] } as const
 
-const checkOutputSchema = {
+export const checkOutputSchema = {
   type: 'object',
   additionalProperties: false,
   properties: {
@@ -24,6 +24,11 @@ const checkOutputSchema = {
     createdAt: { type: 'string', required: true },
     expiresAt: { type: 'string', required: true },
     daysRemaining: { required: true, oneOf: [{ type: 'integer' }, { type: 'null' }] },
+    // `lifecycle()` computes both and `check()` returns them. They were returned but never declared,
+    // and with `additionalProperties: false` the host rejected the whole result — domain_check failed
+    // every call, for every domain. Declared here, and pinned by tests/tools-schema.test.ts.
+    daysUntilSuspended: { required: true, oneOf: [{ type: 'integer' }, { type: 'null' }] },
+    daysUntilDeletable: { required: true, oneOf: [{ type: 'integer' }, { type: 'null' }] },
     phase: { type: 'string', required: true },
     transferLocked: { type: 'boolean', required: true },
     nameservers: { type: 'array', required: true, items: { type: 'string' } },
